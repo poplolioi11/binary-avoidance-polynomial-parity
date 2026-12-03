@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Quadratic and cubic parity imbalance in binary factor avoidance},pdfauthor={Chen-Yu Chu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\bb}[1]{\texttt{#1}}
+\newcommand{\A}{A_F}
+\DeclareMathOperator{\lcm}{lcm}
+\title{Quadratic and cubic parity imbalance\\in binary factor avoidance}
+\author{Chen-Yu Chu\\
+\small \href{https://orcid.org/0009-0003-9738-6914}{ORCID 0009-0003-9738-6914}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a set of forbidden binary factors, the parity imbalance is the number of
+avoiding words with an even number of ones minus the number with an odd
+number of ones. We give a set of two forbidden factors with quadratic
+imbalance and a set of three with cubic imbalance. Signed overlap matrices
+give their generating functions, and Lean verifies an exact recurrence for
+each pair of parity counts at every length. An exhaustive computation with
+integer and finite-field arithmetic proves that the minimum possible longest
+factor lengths are nine for the quadratic two-factor example and ten for
+the cubic three-factor example, among irredundant sets of the indicated size.
+\end{abstract}
+
+\section{Results}
+
+Let \(F\) be a set of nonempty words on \(\{0,1\}\). A word avoids \(F\) if
+none of its contiguous factors belongs to \(F\). For a word \(u\), let
+\(s(u)=(-1)^{\#_1(u)}\), with \(\#_1(u)\) the number of ones. Write
+\[
+ a_n(F)=\sum_{\substack{u\in\{0,1\}^n\\u\text{ avoids }F}}s(u),
+ \qquad
+ \A(z)=\sum_{n\ge0}a_n(F)z^n .
+\]
+In particular \(a_0(F)=1\). We call \(F\) irredundant when no element is a
+factor of another element. The parity index for a single forbidden word was
+studied by Ili\'c, Klav\v zar and Rho~\cite{parity}. A companion note
+determines the first length at which the absolute imbalance of a single
+forbidden word can reach two~\cite{companion}. Here we study how large the
+imbalance can grow with more than one forbidden word.
+
+\begin{theorem}\label{thm:examples}
+Set
+\[
+ F_2=\{\bb{010},\bb{000001100}\},\qquad
+ F_3=\{\bb{010},\bb{0000000001},\bb{0001101100}\}.
+\]
+Their generating functions are
+\begin{align*}
+ A_{F_2}(z)&=\frac{1-z^2+z^7+z^8-z^9}{(1-z^2)(1-z^3)(1-z^5)},\\
+ A_{F_3}(z)&=\frac{1-z^2+z^8+z^9-z^{14}-z^{15}+z^{16}}
+ {(1-z^2)(1-z^3)(1-z^5)(1-z^7)} .
+\end{align*}
+For every \(n\ge0\) the exact recurrences are
+\begin{align*}
+ a_{n+30}(F_2)-a_n(F_2)&=n+16,\\
+ a_{n+210}(F_3)-a_n(F_3)&=\frac{n(n+223)}2+8036 .
+\end{align*}
+More precisely, the sequences are
+\[
+ a_n(F_2)=\frac{n^2}{60}+\frac n{30}+c_2(n),\qquad
+ a_n(F_3)=\frac{n^3}{1260}+\frac{13n^2}{840}+\frac n{60}+c_3(n),
+\]
+where \(c_2\) has period \(30\) and \(c_3\) has period \(210\).
+\end{theorem}
+
+\begin{theorem}[Exhaustive finite computation]\label{thm:min}
+Among irredundant sets of two forbidden words, the smallest maximum word
+length permitting quadratic imbalance is \(9\). Among irredundant sets of
+three forbidden words, the smallest maximum word length permitting cubic
+imbalance is \(10\). Here degree \(r\) means \(a_n=O(n^r)\) and
+\(a_n\ne O(n^{r-1})\).
+\end{theorem}
+
+\section{Generating functions and exact steps}
+
+We use the correlation method of Guibas and Odlyzko~\cite{correlation},
+with the weight \(w(u)=s(u)z^{|u|}\). Individual letter weights in
+forbidden-factor enumeration are also described by Noonan and
+Zeilberger~\cite{weighted}. List the words of \(F\) as
+\(f_1,\ldots,f_k\). Let \(B_i\) enumerate words whose first forbidden
+occurrence ends at their last position and is an occurrence of \(f_i\).
+Irredundancy makes \(i\) unique. In the generating function of all words,
+each forbidden word can be cut at the end of its first hit, leaving a free
+suffix. The sum of weights of the free suffixes is \(1\) since each
+positive length has zero net weight. Thus \(A_F+\sum_i B_i=1\).
+
+For \(i,j\), let \(C_{ij}\) be the sum of the weights of the tails of \(f_j\)
+remaining after each nonempty overlap of a suffix of \(f_i\) with a prefix
+of \(f_j\). The full self-overlap contributes \(1\). Put \(E_j=w(f_j)\)
+and let \(\mathbf{1}\) be the all-ones column. Appending \(f_j\) to an
+avoiding word produces a first hit which overlaps the final \(f_j\). A hit
+wholly inside \(f_j\) must be \(f_j\) itself, by irredundancy. Conversely,
+appending the specified overlap tail to a word counted by \(B_i\), then
+deleting the final \(f_j\), recovers an avoiding word. Indeed, the prefix
+left after deletion ends before the first hit ends. This correspondence
+preserves weights and gives \(BC=A_F E\). Since \(C(0)=I\), the determinant
+lemma yields
+\begin{equation}\label{eq:det}
+ A_F=\frac{1}{1+EC^{-1}\mathbf{1}}
+     =\frac{\det C}{\det(C+\mathbf{1}E)} .
+\end{equation}
+
+For \(F_2\) and \(F_3\), respectively, the matrices in word order are
+\[
+ C_2=\begin{pmatrix}1-z^2&z^8\\-z^2&1+z^7+z^8\end{pmatrix},
+ \qquad E_2=(-z^3,z^9),
+\]
+\[
+ C_3=\begin{pmatrix}
+ 1-z^2&-z^9&z^9\\
+ z&1&-z^6\\
+ -z^2&-z^8-z^9&1+z^8+z^9
+ \end{pmatrix},
+ \qquad E_3=(-z^3,-z^{10},z^{10}).
+\]
+For example, in \(C_2\) the overlap from \(\bb{010}\) to
+\(\bb{000001100}\) consists of a single zero, so the tail has length eight
+and even sign. Equation~\eqref{eq:det} gives the two displayed fractions.
+
+In each fraction the numerator is \(1\) at \(z=1\). The respective pole
+orders there are \(3\) and \(4\). The exponents in each denominator are
+pairwise coprime, so the other possible poles are simple roots of unity.
+With \(t=1-z\), the principal parts at \(z=1\) follow from
+\begin{align*}
+ t^3 A_{F_2}(1-t)&=\frac1{30}-\frac{t}{60}+O(t^2),\\
+ t^4 A_{F_3}(1-t)&=\frac1{210}+\frac{3t}{140}
+                   -\frac{61t^2}{2520}+\frac{859t^3}{5040}+O(t^4).
+\end{align*}
+Using \([z^n](1-z)^{-j}=\binom{n+j-1}{j-1}\) gives the indicated
+polynomials, with constants absorbed in the periodic terms. There is no
+polynomial quotient in either partial fraction decomposition. The
+identities therefore apply from \(n=0\), and differences at the respective
+periods give the recurrences in Theorem~\ref{thm:examples}.
+
+\section{Minimum lengths}
+
+For a fraction in~\eqref{eq:det}, denote its unreduced denominator by
+\(D\). Each entry in column \(j\) of \(C+\mathbf{1}E\) has degree at most
+\(|f_j|\), so \(\deg D\le\sum_j|f_j|\), and \(D(0)=1\).
+The reduced denominator can be chosen over \(\mathbb{Z}\) with constant
+coefficient \(1\). If its reciprocal polynomial has a root outside the
+unit disk, a noncancelled pole lies inside the disk, and the coefficients
+cannot be polynomially bounded. Otherwise the reciprocal polynomial
+is monic with all roots in the closed unit disk. Its nonzero roots are
+roots of unity, by Kronecker's theorem. For completeness, if its roots are
+\(\alpha_i\), the monic polynomials with roots \(\alpha_i^h\), for positive
+integers \(h\), have bounded integer coefficients. Their roots belong to
+a finite union of root sets, so every nonzero \(\alpha_i\) has finite
+multiplicative order.
+
+It follows that polynomial degree \(r\) requires some cyclotomic
+factor \(\Phi_j^{r+1}\) to divide \(D\) before cancellation. In fact, a
+pole of order \(e\) at a root of unity contributes a polynomial of degree
+at most \(e-1\) times a periodic coefficient. The following tests exclude
+the needed factors.
+
+\paragraph{Two words of length at most eight.}
+Enumerate irredundant pairs up to swapping, simultaneous reversal and
+simultaneous bit complement. Reversal preserves coefficients, and
+complement replaces \(A_F(z)\) by \(A_F(-z)\). For each pair the computation
+forms \(D\), \(D'\) and \(D''\) modulo \(101\). A primitive irreducible
+factor whose cube divides \(D\) must retain positive degree modulo
+\(101\) whenever the leading coefficient of \(D\) stays nonzero. It then
+divides all three modular polynomials. Cases in which the degree of
+\(D\) drops are retained. The modular filter leaves four pairs. For each
+one the greatest common divisor of \(D,D',D''\) over \(\mathbb Q\) is
+constant. Thus the unreduced denominators have no triple root, which
+excludes quadratic imbalance for those lengths.
+
+\paragraph{Three words of length at most nine.}
+An order-\(j\) root with multiplicity four requires
+\(\varphi(j)\le \lfloor 27/4\rfloor=6\). The inequality
+\(\varphi(j)^2\ge j/2\) follows by multiplying the factors in the prime
+factorization of \(j\). Only the prime power \(2^1\) can contribute a
+factor below \(1\) to \(\varphi(j)^2/j\), and its factor is \(1/2\).
+It suffices to check \(j\le72\), which leaves
+\[
+ 1,\,2,\,3,\,4,\,5,\,6,\,7,\,8,\,9,\,10,\,12,\,14,\,18 .
+\]
+All \(157{,}425{,}880\) irredundant unordered triples are tested. The first
+four Taylor coefficients of \(D(1+t)\) are computed in integer arithmetic.
+No triple has all four zero. Applying the same test to complements
+excludes the root \(-1\). All other candidate orders divide \(2520\).
+For each such \(j\), use the primitive root
+\(\omega=17^{2520/j}\) in \(\mathbb F_{2521}\). If the monic
+\(\Phi_j^4\) divides \(D\) over \(\mathbb Z\), it still divides the
+reduction of \(D\), so the first four Taylor coefficients of
+\(D(\omega+t)\) are zero. This implication holds even if the degree of
+\(D\) drops under reduction. No triple passes this necessary condition
+at any of the eleven orders. Together with the two witnesses, these
+finite exclusions prove Theorem~\ref{thm:min}.
+
+\section{Verification and scope}
+
+For each witness, a finite automaton stores the longest suffix of an
+accepted word which is a proper prefix of a forbidden word. Appending a
+zero keeps the weight, while appending a one reverses its sign. A transition
+that completes a forbidden word is discarded. This gives an integer
+transition rule on signed counts by state. The Lean proofs connect the
+automata to the actual even and odd counts over all binary words and
+verify the two recurrences in Theorem~\ref{thm:examples}. The generating
+function proofs above establish the fractions and periodic terms. The
+minimum-length results use the separate integer and modular searches
+described above. The accompanying release contains the source, replay
+commands and finite-search inputs.
+
+Whether two irredundant binary forbidden words can give cubic imbalance
+remains unresolved here. The literature comparison was targeted and
+does not establish priority. The parity statistic and overlap framework
+follow the cited work~\cite{parity,correlation}. Chen-Yu Chu set the research
+direction, requested formal verification, and authorized publication.
+OpenAI Codex and its AI agents produced the mathematical derivations,
+Lean proofs, exhaustive searches and English exposition. Independent
+human peer review is unrecorded. The repository includes the detailed
+AI use and verification statement.
+
+\begin{thebibliography}{9}
+\bibitem{parity}
+A. Ili\'c, S. Klav\v zar and Y. Rho.
+\newblock Parity index of binary words and powers of prime words.
+\newblock \emph{Electronic Journal of Combinatorics}, 19(3), \#P44, 2012.
+\newblock \href{https://doi.org/10.37236/2178}{doi:10.37236/2178}.
+
+\bibitem{correlation}
+L. J. Guibas and A. M. Odlyzko.
+\newblock String overlaps, pattern matching, and nontransitive games.
+\newblock \emph{Journal of Combinatorial Theory, Series A}, 30(2),
+183--208, 1981.
+\newblock \href{https://doi.org/10.1016/0097-3165(81)90005-4}{doi:10.1016/0097-3165(81)90005-4}.
+
+\bibitem{weighted}
+J. Noonan and D. Zeilberger.
+\newblock The Goulden--Jackson cluster method: extensions, applications
+and implementations.
+\newblock \emph{Journal of Difference Equations and Applications},
+5(4--5), 355--377, 1999.
+\newblock \href{https://arxiv.org/abs/math/9806036}{Author manuscript}.
+
+\bibitem{companion}
+C.-Y. Chu.
+\newblock The first parity imbalance for binary pattern avoidance.
+\newblock GitHub release v1.0.0, 2026.
+\newblock \href{https://github.com/poplolioi11/binary-word-parity-lean/releases/tag/v1.0.0}{Versioned release}.
+\end{thebibliography}
+
+\end{document}

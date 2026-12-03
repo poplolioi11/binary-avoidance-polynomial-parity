@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the versioned GitHub release when using the manuscript or replication material."
+type: software
+title: "Quadratic and cubic parity imbalance in binary factor avoidance"
+version: 1.0.0
+date-released: 2026-12-03
+authors:
+  - family-names: Chu
+    given-names: Chen-Yu
+    orcid: https://orcid.org/0009-0003-9738-6914
+    website: https://github.com/poplolioi11
+repository-code: https://github.com/poplolioi11/binary-avoidance-polynomial-parity
+url: https://github.com/poplolioi11/binary-avoidance-polynomial-parity/releases/tag/v1.0.0
+preferred-citation:
+  type: report
+  title: "Quadratic and cubic parity imbalance in binary factor avoidance"
+  year: 2026
+  version: 1.0.0
+  authors:
+    - family-names: Chu
+      given-names: Chen-Yu
+      orcid: https://orcid.org/0009-0003-9738-6914
+  url: https://github.com/poplolioi11/binary-avoidance-polynomial-parity/releases/tag/v1.0.0

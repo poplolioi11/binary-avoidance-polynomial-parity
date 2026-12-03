@@ -1,0 +1,27 @@
+Lean (version 4.8.0, aarch64-apple-darwin, commit df668f00e6c0, Release)
+PASS FirstOccurrence.lean sha256=eb54e9ff74fe4bf41cd65b0ded363ab993807451adbfe7f8db526835c0a446ee
+PASS WeightedWords.lean sha256=7724745b49019b8636e17769d79c717b43120ee93fe74a631295d15fb6712c23
+PASS QuadraticRecurrence.lean sha256=6c7bf8590af175eccaaccf51353194995d1c8987a4349a9b06df1313dbec5371
+PASS QuadraticLanguage.lean sha256=f9e1823aa4f15549bda61d25f182e9d7965b7bfdb7c77304eda9fe89ecfbada7
+PASS QuadraticAvoidance.lean sha256=556d4c875c01ed73716d81f81d333667e54cd0544c1f0e2c39083fbc3d128a6c
+PASS CubicRecurrence.lean sha256=5eeeb70956075597290cad4d6ec49ec7b30c7ff868310bbe214ff81161db2cbe
+PASS CubicLanguage.lean sha256=6bb90d1f605c7a73882ddfb5460b978f3024f8938d8f26b4986aa4315eb7c589
+'ThreeForbiddenCubic.runFront_semantics' depends on axioms: [Classical.choice, propext, Quot.sound]
+'ThreeForbiddenCubic.count_difference_recurrence' depends on axioms: [Classical.choice, propext, Quot.sound]
+PASS CubicAvoidance.lean sha256=9e8eda8892ccf60186f4544b82566e599d89d7fa1515effef7cf0956ffacc4bf
+'ThreeForbiddenCubic.count_difference_add_210' depends on axioms: [Classical.choice, propext, Quot.sound]
+PASS CubicStepFormula.lean sha256=f1f671c89fbae4cfae822651af9358b2db74c5039216d3d1b421e7e6784a4d8f
+'ParityWord.mem_binaryWords' depends on axioms: [propext, Quot.sound]
+'ParityWord.distinct_binaryWords' depends on axioms: [propext, Quot.sound]
+'TwoForbiddenQuadratic.validFront_reverse' depends on axioms: [propext]
+'TwoForbiddenQuadratic.runFront_semantics' depends on axioms: [Classical.choice, propext, Quot.sound]
+'TwoForbiddenQuadratic.avoidanceImbalance_eq_count_difference' depends on axioms: [Classical.choice,
+ propext,
+ Quot.sound]
+'TwoForbiddenQuadratic.count_difference_add_thirty' depends on axioms: [Classical.choice, propext, Quot.sound]
+'TwoForbiddenQuadratic.count_difference_steps' depends on axioms: [Classical.choice, propext, Quot.sound]
+'TwoForbiddenQuadratic.count_difference_multiples_of_thirty' depends on axioms: [Classical.choice, propext, Quot.sound]
+'ThreeForbiddenCubic.runFront_semantics' depends on axioms: [Classical.choice, propext, Quot.sound]
+'ThreeForbiddenCubic.count_difference_recurrence' depends on axioms: [Classical.choice, propext, Quot.sound]
+'ThreeForbiddenCubic.count_difference_add_210' depends on axioms: [Classical.choice, propext, Quot.sound]
+PASS all main theorems use only the listed standard Lean axioms

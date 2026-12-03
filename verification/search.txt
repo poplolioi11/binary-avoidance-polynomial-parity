@@ -1,0 +1,30 @@
+PASS synthetic polynomial multiple-root tests
+PASS quadratic fraction and 30-step recurrence; direct word counts through length 15
+PASS cubic fraction and 210-step recurrence; direct word counts through length 16
+PASS complete roots-of-unity test list and finite-field representatives
+PASS all four pair candidates have exact gcd(D, D', D'') = 1
+PASS archived search counts; use --scan to regenerate the finite searches
+PASS regenerated pair search through maximum length 8
+PASS regenerated triple search through-8 at root order 3
+PASS regenerated triple search through-8 at root order 4
+PASS regenerated triple search through-8 at root order 5
+PASS regenerated triple search through-8 at root order 6
+PASS regenerated triple search through-8 at root order 7
+PASS regenerated triple search through-8 at root order 8
+PASS regenerated triple search through-8 at root order 9
+PASS regenerated triple search through-8 at root order 10
+PASS regenerated triple search through-8 at root order 12
+PASS regenerated triple search through-8 at root order 14
+PASS regenerated triple search through-8 at root order 18
+PASS regenerated triple search length-9 at root order 3
+PASS regenerated triple search length-9 at root order 4
+PASS regenerated triple search length-9 at root order 5
+PASS regenerated triple search length-9 at root order 6
+PASS regenerated triple search length-9 at root order 7
+PASS regenerated triple search length-9 at root order 8
+PASS regenerated triple search length-9 at root order 9
+PASS regenerated triple search length-9 at root order 10
+PASS regenerated triple search length-9 at root order 12
+PASS regenerated triple search length-9 at root order 14
+PASS regenerated triple search length-9 at root order 18
+PASS regenerated triple search through maximum length 9
